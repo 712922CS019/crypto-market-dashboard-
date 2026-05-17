@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Market Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Crypto Market Dashboard</h1>
+    <p class="subtitle">Live Data &bull; Analytics &bull; Strategy Signals</p>
+  </header>
+
+  <div class="actions">
+    <button class="btn btn-blue"   onclick="loadMarkets()">Refresh Market</button>
+    <button class="btn btn-green"  onclick="runStrategy()">Run Strategy</button>
+    <button class="btn btn-purple" onclick="loadAnalytics()">Load Analytics</button>
+  </div>
+
+  <div id="statusBar" class="status-bar hidden"></div>
+
+  <section id="analyticsSection" class="section hidden">
+    <h2>Market Analytics</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Coin</th>
+            <th>Price (USD)</th>
+            <th>24h Change</th>
+            <th>Volume</th>
+            <th>Momentum</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody id="analyticsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="strategySection" class="section hidden">
+    <h2>Trading Strategy Signals</h2>
+    <p class="note">Strategy: Moving Average Crossover + Momentum Threshold</p>
+    <div id="strategyCards" class="strategy-grid"></div>
+  </section>
+
+  <section id="marketSection" class="section">
+    <h2>Top 10 Crypto Assets</h2>
+    <div id="lastUpdated" class="last-updated"></div>
+    <div id="marketGrid" class="market-grid">
+      <div class="loading">Loading market data...</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Data: CoinGecko API &bull; Auto-refreshes every 5 mins &bull; FastAPI + SQLite + APScheduler</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
